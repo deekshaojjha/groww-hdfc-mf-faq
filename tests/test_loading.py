@@ -1,0 +1,18 @@
+from src import loading
+
+SAMPLE = """<html><body><nav>menu</nav><h1>Test Fund Direct Growth</h1>
+<div>Expense ratio: 0.74%</div><div>Exit load: 1% if redeemed within 1 year</div>
+<div>Min. for SIP ₹100</div><div>Very High Risk</div><div>Benchmark: NIFTY 500 Total Return Index</div>
+<script>var x=1;</script><footer>foot</footer></body></html>"""
+
+def test_html_to_text_strips_noise():
+    t = loading.html_to_text(SAMPLE)
+    assert "menu" not in t and "var x" not in t and "foot" not in t
+    assert "Expense ratio" in t
+
+def test_key_facts():
+    _, facts = loading.parse_html(SAMPLE)
+    assert facts["expense_ratio"] == "0.74%"
+    assert facts["min_sip"] == "₹100"
+    assert "1%" in facts["exit_load"]
+    assert facts["riskometer"].lower() == "very high"
