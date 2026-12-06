@@ -16,3 +16,10 @@ def test_key_facts():
     assert facts["min_sip"] == "₹100"
     assert "1%" in facts["exit_load"]
     assert facts["riskometer"].lower() == "very high"
+
+
+def test_next_data_lines_are_always_added():
+    html = SAMPLE.replace("</body>", '<script id="__NEXT_DATA__" type="application/json">{"props":{"lock_in":"3 Years"}}</script></body>')
+    text, facts = loading.parse_html(html)
+    assert "lock_in: 3 Years" in text
+    assert facts["lock_in"].startswith("3 Years")

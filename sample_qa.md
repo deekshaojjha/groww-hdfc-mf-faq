@@ -1,9 +1,9 @@
 # Sample Q&A
 
 ### 1. What is the lock-in period of the HDFC ELSS Tax Saver Fund?
-**Type:** not_found
+**Type:** answer
 
-I couldn't find this in the source pages.
+The lock-in period for the HDFC ELSS Tax Saver Fund is 3 years.
 
 Source: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
 

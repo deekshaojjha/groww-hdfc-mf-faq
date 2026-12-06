@@ -30,7 +30,7 @@ FACT_PATTERNS = {
     "min_lump_sum": r"min(?:imum)?\.?\s*(?:for\s*)?(?:1st|first)?\s*investment\W{0,12}(₹\s?[\d,]+)",
     "riskometer": r"(very high|moderately high|moderate|low to moderate|low|high)\s+risk",
     "benchmark": r"benchmark\W{0,12}([^\n]{3,80})",
-    "lock_in": r"lock[- ]?in(?: period)?\W{0,12}([^\n]{2,60})",
+    "lock_in": r"lock[-_ ]?in\w*\W{0,12}([^\n]{2,60})",
 }
 
 
@@ -81,10 +81,9 @@ def extract_key_facts(text: str) -> dict:
 
 def parse_html(html: str) -> tuple[str, dict]:
     text = html_to_text(html)
-    if len(text) < MIN_TEXT:
-        extra = next_data_lines(html)
-        if extra:
-            text = text + "\n" + "\n".join(extra)
+    extra = next_data_lines(html)          # always add the page's structured data (it often holds lock-in etc.)
+    if extra:
+        text = text + "\nStructured page data:\n" + "\n".join(dict.fromkeys(extra))
     return text, extract_key_facts(text)
 
 
