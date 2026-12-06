@@ -14,13 +14,13 @@ def test_ui_flow(monkeypatch):
 
     at = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=30).run()
     assert not at.exception
-    assert len(at.button) == 3                       # 3 example questions
+    assert len([b for b in at.button if str(b.key).startswith("ex-")]) == 3   # 3 example questions
     assert "Facts-only. No investment advice." in " ".join(m.value for m in at.markdown)
 
-    at.button[0].click().run()
+    [b for b in at.button if str(b.key).startswith("ex-")][0].click().run()
     assert not at.exception
     assert any("3 years" in m.value for m in at.markdown)
-    assert any("Last updated from sources: 2026-12-03" in c.value for c in at.caption)
+    assert any("Last updated from sources: 2026-12-03" in m.value for m in at.markdown)
 
     at.chat_input[0].set_value("My PAN is ABCDE1234F").run()
     texts = " ".join(str(getattr(e, "value", "")) for e in at.main)
