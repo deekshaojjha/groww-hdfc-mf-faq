@@ -43,7 +43,7 @@ ADVICE_WEAK = [r"\b(better|best|worst|safest|safer)\b"]
 OTHER_AMC = (r"\b(sbi|icici|axis|kotak|nippon|parag|ppfas|motilal|mirae|uti|aditya|birla|tata|dsp|franklin|"
              r"invesco|quant|edelweiss|bandhan|hsbc|canara|sundaram|navi|lic)\b")
 OTHER_SCHEME = (r"small[\s-]?cap|multi[\s-]?cap|large\s*(and|&)\s*mid|focused|balanced advantage|liquid|"
-                r"index fund|nifty\s*50|\bdebt\b|\bgold\b|arbitrage|overnight|hybrid|top 100|infrastructure|"
+                r"index fund|nifty\s*50|\bdebt\b|\bgold\b|arbitrage|overnight|hybrid|infrastructure|"
                 r"banking|pharma|technology|\betf\b")
 
 SCHEMES = {  # name -> regex
@@ -53,7 +53,7 @@ SCHEMES = {  # name -> regex
     "Mid Cap": r"mid[\s-]?cap",
 }
 FACT_TOPICS = (r"expense|exit load|\bload\b|\bsip\b|lump|lock[\s-]?in|risk|benchmark|\bnav\b|\baum\b|fund size|"
-               r"manager|launch|stamp|\btax\b|category|objective|minimum|plan\b")
+               r"manager|launch|stamp|\btax\w*|category|objective|minimum|plan\b")
 AMC_LEVEL = (r"statement|capital gain|download|fund house|\bamc\b|sponsor|trustee|number of schemes|"
              r"how many schemes|incorporat|sebi approval|registration|hdfc mutual fund|hdfc asset")
 DOMAIN = FACT_TOPICS + "|" + AMC_LEVEL + r"|hdfc|mutual fund|\bfund\b|scheme|invest"
@@ -87,6 +87,7 @@ def check(question: str) -> GuardResult:
         return _reply("refusal", "I can only share facts, not investment advice or opinions. For help understanding "
                       "mutual funds, this AMFI investor page is a good place to start.", config.EDU_LINK)
     q_ret = re.sub(r"capital gains?", "", q, flags=re.I)
+    q_ret = re.sub(r"\breturns?\s+(are\s+|is\s+|get\s+)?tax\w*|\btax\w*\s+on\s+(my\s+)?returns?", "", q_ret, flags=re.I)
     if _any(RETURNS, q_ret):
         return _reply("returns", "I can't state, calculate or compare returns or performance. Please see the "
                       "scheme's official page for its latest figures.", page)

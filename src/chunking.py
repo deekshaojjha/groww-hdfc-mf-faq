@@ -77,7 +77,11 @@ def _scheme_chunks(rec: dict) -> list[dict]:
         f"Fund managers: {g('fund_managers').rstrip('.')}." if g("fund_managers") else "",
         f"Launch date: {g('launch_date').rstrip('.')}." if g("launch_date") else "",
     ])
-    tax = [ln for ln in rec["text"].splitlines() if ln.startswith("Tax implication")]
+    lines, tax = rec["text"].splitlines(), []
+    for i, ln in enumerate(lines):
+        if ln.startswith("Tax implication"):
+            tax = [ln] + [x for x in lines[i + 1:i + 3] if len(x) > 40][:1]   # heading + the sentence after it
+            break
     add("tax", tax)
     return chunks
 

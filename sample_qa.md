@@ -10,9 +10,9 @@ Source: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growt
 Last updated from sources: 2026-12-06
 
 ### 2. What is the exit load of the HDFC Large Cap Fund?
-**Type:** not_found
+**Type:** answer
 
-I couldn't find this in the source pages.
+The HDFC Large Cap Fund Direct Growth has an exit load of 1% if redeemed within 1 year. This exit load structure has been in effect since 08 May 2015.
 
 Source: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
 

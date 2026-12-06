@@ -70,12 +70,32 @@ def next_data_lines(html: str) -> list[str]:
     return out
 
 
+# A candidate value is accepted only if it looks like a real value (not glossary text).
+_VALID = {
+    "exit_load": lambda v: bool(re.search(r"\d|\bnil\b|\bno exit\b", v, re.I)),
+    "lock_in": lambda v: bool(re.search(r"\d|\bnil\b|\bno\b|\bnone\b", v, re.I)),
+    "benchmark": lambda v: bool(re.search(r"index|nifty|sensex|\btri\b", v, re.I)),
+}
+
+
+def _clean(name: str, value: str) -> str:
+    value = value.strip()
+    if name in ("exit_load", "lock_in"):
+        value = re.sub(r"^(period\W*|of\s+|is\s+|[:\-]\s*)", "", value, flags=re.I).strip()
+    if name == "lock_in" and re.fullmatch(r"\d+", value):
+        value = f"{value} years" if int(value) > 1 else (f"{value} year" if value == "1" else "None")
+    return value
+
+
 def extract_key_facts(text: str) -> dict:
     facts = {}
     for name, pattern in FACT_PATTERNS.items():
-        m = re.search(pattern, text, re.I)
-        if m:
-            facts[name] = m.group(1).strip()
+        ok = _VALID.get(name, lambda v: True)
+        for m in re.finditer(pattern, text, re.I):   # first match that is a real value, not glossary text
+            value = m.group(1).strip()
+            if ok(value):
+                facts[name] = _clean(name, value)
+                break
     return facts
 
 

@@ -1,4 +1,6 @@
 """Streamlit chat UI: messages on top, input fixed at the bottom (like ChatGPT / Claude)."""
+import html
+
 import streamlit as st
 
 from src import assistant, config, embedding
@@ -39,7 +41,7 @@ def init() -> str:
 
 def render_assistant(m: dict) -> None:
     css = "note" if m["kind"] in ("pii", "refusal", "returns", "out_of_scope", "clarify", "not_found", "error") else "ans"
-    st.markdown(f'<div class="{css}">{m["text"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="{css}">{html.escape(m["text"])}</div>', unsafe_allow_html=True)
     if m.get("url"):
         label = "Source" if m.get("date") else "Learn more"
         st.markdown(f'<div class="src">{label}: <a href="{m["url"]}" target="_blank">{m["url"]}</a></div>',
